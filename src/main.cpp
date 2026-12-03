@@ -11,7 +11,7 @@ int main(int argc, char* argv[])
     Menu::welcomeMenu();
 
     // Validate necessary csv files exist
-    Database::create("test.csv");
+    Database::create("db/test.csv");
 
     // Output the Main Menu
     Menu::mainMenu();

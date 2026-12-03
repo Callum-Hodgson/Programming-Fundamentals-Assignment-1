@@ -33,9 +33,9 @@ namespace Menu
         case 1:
             {
                 // Output the current games
-                std::vector<structs::Game> Collection = Database::load("test.csv");
+                std::vector<structs::Game> Collection = Database::load("db/test.csv");
 
-                for (const auto& Game : Collection)
+                for (const structs::Game& Game : Collection)
                 {
                     std::cout << Game.id << ". ";
                     std::cout << Game.name << " | ";

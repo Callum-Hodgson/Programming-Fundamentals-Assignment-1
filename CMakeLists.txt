@@ -4,9 +4,13 @@ project(GameCollectionTracker)
 set(CMAKE_CXX_STANDARD 17)
 
 add_executable(GameCollectionTracker
-        main.cpp
-        Menu.cpp Menu.h
-        Database.cpp
-        Database.h
-        structs.h
+        src/main.cpp
+        src/Menu.cpp
+        src/Menu.h
+        src/Database.cpp
+        src/Database.h
+        src/structs.h
 )
+
+set_target_properties(GameCollectionTracker PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR})
