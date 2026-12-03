@@ -1,9 +1,10 @@
-#ifndef ASSIGNMENT_1_MENU_H
-#define ASSIGNMENT_1_MENU_H
+#ifndef GAMECOLLECTIONTRACKER_MENU_H
+#define GAMECOLLECTIONTRACKER_MENU_H
 
 namespace Menu
 {
     void welcomeMenu();
+    void mainMenu();
 }
 
-#endif //ASSIGNMENT_1_MENU_H
+#endif //GAMECOLLECTIONTRACKER_MENU_H

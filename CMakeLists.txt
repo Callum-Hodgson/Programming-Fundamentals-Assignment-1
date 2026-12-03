@@ -3,4 +3,10 @@ project(GameCollectionTracker)
 
 set(CMAKE_CXX_STANDARD 17)
 
-add_executable(GameCollectionTracker main.cpp Menu.cpp Menu.h)
+add_executable(GameCollectionTracker
+        main.cpp
+        Menu.cpp Menu.h
+        Database.cpp
+        Database.h
+        structs.h
+)
