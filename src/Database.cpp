@@ -13,26 +13,27 @@
 
 namespace Database
 {
-    void create(const std::string& fileName)
+    const static std::string collectionDB = "db/gameCollection.csv";
+
+    void create()
     {
         // Attempt to read the file
-        std::ifstream fileExistence(fileName);
+        std::ifstream fileExistence(collectionDB);
 
         // Create if does not exist
         if (!fileExistence)
         {
-            std::ofstream fileCreate(fileName);
+            std::ofstream fileCreate(collectionDB);
         }
     }
 
-    std::vector<structs::Game> load(const std::string& fileName)
+    void load (std::vector<structs::Game>& gameCollection)
     {
         // Load file
-        std::ifstream file(fileName);
+        std::ifstream file(collectionDB);
 
         // Define variables
         std::string line;
-        std::vector<structs::Game> collection;
         std::vector<std::string> lineVector;
 
         // Loop through rows in file
@@ -55,10 +56,8 @@ namespace Database
             game.name = lineVector[1];
             game.description = lineVector[2];
 
-            collection.push_back(game);
+            gameCollection.push_back(game);
         }
-
-        return collection;
     }
 }
 

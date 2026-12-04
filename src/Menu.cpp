@@ -16,7 +16,7 @@ namespace Menu
         cout << "Please use the following menus to manage your collection." << endl;
     }
 
-    void mainMenu()
+    void mainMenu(std::vector<structs::Game>& gameCollection)
     {
         using namespace std;
         cout << endl;
@@ -33,9 +33,9 @@ namespace Menu
         case 1:
             {
                 // Output the current games
-                std::vector<structs::Game> Collection = Database::load("db/test.csv");
+               Database::load(gameCollection);
 
-                for (const structs::Game& Game : Collection)
+                for (const structs::Game& Game : gameCollection)
                 {
                     std::cout << Game.id << ". ";
                     std::cout << Game.name << " | ";
@@ -47,12 +47,13 @@ namespace Menu
             }
         case 0:
             {
+                std::cout << "Thank you for using the PixelForge Game Collection Tracker!" << std::endl;
                 break;
             }
         default:
             {
                 cout << "Please enter a valid selection." << endl;
-                Menu::mainMenu();
+                Menu::mainMenu(gameCollection);
                 break;
             }
         }

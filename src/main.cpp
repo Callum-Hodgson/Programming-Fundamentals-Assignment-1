@@ -11,8 +11,9 @@ int main(int argc, char* argv[])
     Menu::welcomeMenu();
 
     // Validate necessary csv files exist
-    Database::create("db/test.csv");
+    Database::create();
 
     // Output the Main Menu
-    Menu::mainMenu();
+    std::vector<structs::Game> gameCollection;
+    Menu::mainMenu(gameCollection);
 }

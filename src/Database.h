@@ -10,8 +10,7 @@
 
 namespace Database
 {
-    void create(const std::string& fileName);
-
-    std::vector<structs::Game> load (const std::string& fileName);
+    void create();
+    void load (std::vector<structs::Game>& gameCollection);
 }
 #endif //GAMECOLLECTIONTRACKER_LOADER_H
