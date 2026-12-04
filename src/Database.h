@@ -12,5 +12,6 @@ namespace Database
 {
     void create();
     void load (std::vector<structs::Game>& gameCollection);
+    void save (std::vector<structs::Game>& gameCollection);
 }
 #endif //GAMECOLLECTIONTRACKER_LOADER_H

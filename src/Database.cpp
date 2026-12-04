@@ -27,8 +27,10 @@ namespace Database
         }
     }
 
-    void load (std::vector<structs::Game>& gameCollection)
+    void load(std::vector<structs::Game>& gameCollection)
     {
+        gameCollection.clear();
+
         // Load file
         std::ifstream file(collectionDB);
 
@@ -57,6 +59,20 @@ namespace Database
             game.description = lineVector[2];
 
             gameCollection.push_back(game);
+        }
+    }
+
+    void save(std::vector<structs::Game>& gameCollection)
+    {
+        std::ofstream file(collectionDB);
+
+        for (int g = 0; g < gameCollection.size(); g++)
+        {
+            std::string gameString = std::to_string(gameCollection.at(g).id) + "\t" +
+                gameCollection[g].name + "\t" +
+                gameCollection[g].description + "\n";
+
+            file << gameString;
         }
     }
 }

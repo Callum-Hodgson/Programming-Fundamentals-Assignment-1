@@ -11,51 +11,75 @@ namespace Menu
 {
     void welcomeMenu()
     {
-        using namespace std;
-        cout << "Welcome to the PixelForge Game Collection Tracker!" << endl;
-        cout << "Please use the following menus to manage your collection." << endl;
+        std::cout << "Welcome to the PixelForge Game Collection Tracker!" << std::endl;
+        std::cout << "Please use the following menus to manage your collection." << std::endl;
     }
 
     void mainMenu(std::vector<structs::Game>& gameCollection)
     {
-        using namespace std;
-        cout << endl;
-        cout << "Please select one of the following options:" << endl;
-        cout << "1. View whole collection." << endl;
-        cout << "0. Exit." << endl;
+        std::cout << std::endl;
+        std::cout << "Please select one of the following options:" << std::endl;
+        std::cout << "1. View whole collection." << std::endl;
+        std::cout << "2. Add a game to the collection." << std::endl;
+        std::cout << "0. Exit." << std::endl;
 
         int selection;
-        cout << "Selection:";
-        cin >> selection;
+        std::cout << "Selection:";
+        std::cin >> selection;
+
+        // Load the current games
+        Database::load(gameCollection);
 
         switch (selection)
         {
         case 1:
             {
-                // Output the current games
-               Database::load(gameCollection);
-
                 for (const structs::Game& Game : gameCollection)
                 {
                     std::cout << Game.id << ". ";
                     std::cout << Game.name << " | ";
-                    std::cout << Game.description << "." << std::endl;
+                    std::cout << Game.description << std::endl;
                 }
 
+
+                break;
+            }
+        case 2:
+            {
+                std::cout << "\nPlease input the following data about the game: " << std::endl;
+
+                structs::Game game;
+                game.id = gameCollection.back().id + 1;
+
+                std::cout << "Name: ";
+                std::cin >> game.name;
+                std::cout << "Description: ";
+                std::cin.ignore(10000, '\n');
+                getline(std::cin, game.description);
+
+                gameCollection.push_back(game);
+                Database::save(gameCollection);
+
+                std::cout << game.name << " has been added to your collection." << std::endl;
 
                 break;
             }
         case 0:
             {
                 std::cout << "Thank you for using the PixelForge Game Collection Tracker!" << std::endl;
-                break;
+                exit(EXIT_SUCCESS);
             }
         default:
             {
-                cout << "Please enter a valid selection." << endl;
+                std::cout << "Please enter a valid selection." << std::endl;
                 Menu::mainMenu(gameCollection);
                 break;
             }
         }
+
+        std::cout << "\nPress enter to continue.";
+        std::cin.ignore(10000, '\n');
+        std::cin.get();
+        Menu::mainMenu(gameCollection);
     }
 }
