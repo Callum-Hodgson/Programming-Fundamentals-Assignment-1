@@ -21,6 +21,7 @@ namespace Menu
         std::cout << "Please select one of the following options:" << std::endl;
         std::cout << "1. View whole collection." << std::endl;
         std::cout << "2. Add a game to the collection." << std::endl;
+        std::cout << "3. Remove a game from the collection." << std::endl;
         std::cout << "0. Exit." << std::endl;
 
         int selection;
@@ -52,7 +53,8 @@ namespace Menu
                 game.id = gameCollection.back().id + 1;
 
                 std::cout << "Name: ";
-                std::cin >> game.name;
+                std::cin.ignore(10000, '\n');
+                getline(std::cin, game.description);
                 std::cout << "Description: ";
                 std::cin.ignore(10000, '\n');
                 getline(std::cin, game.description);
@@ -61,6 +63,42 @@ namespace Menu
                 Database::save(gameCollection);
 
                 std::cout << game.name << " has been added to your collection." << std::endl;
+
+                break;
+            }
+        case 3:
+            {
+                for (const structs::Game& Game : gameCollection)
+                {
+                    std::cout << Game.id << ". ";
+                    std::cout << Game.name << " | ";
+                    std::cout << Game.description << std::endl;
+                }
+
+                int selection;
+                std::cout << "\nPlease enter the ID of the game to remove:";
+                std::cin >> selection;
+
+                bool found = false;
+                for (const structs::Game& Game : gameCollection)
+                {
+                    if (Game.id == selection)
+                    {
+                        gameCollection.erase(gameCollection.begin() + selection - 1);
+                        found = true;
+                        break;
+                    }
+                }
+
+                if (!found)
+                {
+                    std::cout << "\nInvalid game id." << std::endl;
+                    break;
+                }
+
+                Database::save(gameCollection);
+
+                std::cout << "The game has been deleted from your collection." << std::endl;
 
                 break;
             }
