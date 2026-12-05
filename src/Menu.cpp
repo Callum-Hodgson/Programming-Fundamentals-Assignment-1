@@ -80,7 +80,6 @@ namespace Menu
                 std::cout << "\nPlease enter the ID of the game to remove:";
                 std::cin >> selection;
 
-                bool found = false;
                 auto isSelected = [selection](const structs::Game& Game) {return Game.id == selection; };
                 auto it = std::find_if(gameCollection.begin(), gameCollection.end(), isSelected);
 
@@ -94,6 +93,62 @@ namespace Menu
                 Database::save(gameCollection);
 
                 std::cout << "The game has been deleted from your collection." << std::endl;
+                break;
+            }
+        case 4:
+            {
+                for (const structs::Game& Game : gameCollection)
+                {
+                    std::cout << Game.id << ". ";
+                    std::cout << Game.name << " | ";
+                    std::cout << Game.description << std::endl;
+                }
+
+                int selection;
+                std::cout << "\nPlease enter the ID of the game to edit:";
+                std::cin >> selection;
+
+                auto isSelected = [selection](const structs::Game& Game) {return Game.id == selection; };
+                auto it = std::find_if(gameCollection.begin(), gameCollection.end(), isSelected);
+
+                if (it == gameCollection.end())
+                {
+                    std::cout << "\nInvalid Game ID." << std::endl;
+                    break;
+                }
+
+                std::cout << "1. Name: " << it->name << std::endl;
+                std::cout << "2. Description: " << it->description << std::endl;
+
+                selection = -1;
+                std::cout << "\nPlease enter the ID element to edit:";
+                std::cin >> selection;
+
+                switch (selection)
+                {
+                case 1:
+                    {
+                        std::cout << "\nNew Name:";
+                        std::cin.ignore(10000, '\n');
+                        getline(std::cin, it->name);
+                        break;
+                    }
+                case 2:
+                    {
+                        std::cout << "\nNew Description:";
+                        std::cin.ignore(10000, '\n');
+                        getline(std::cin, it->description);
+                        break;
+                    }
+                default:
+                    {
+                        std::cout << "\nInvalid selection." << std::endl;
+                        break;
+                    }
+                }
+
+                Database::save(gameCollection);
+                std::cout << "The game has been updated." << std::endl;
                 break;
             }
         case 0:
