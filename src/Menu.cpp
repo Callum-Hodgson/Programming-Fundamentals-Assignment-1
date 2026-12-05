@@ -5,6 +5,7 @@
 #include "Database.h"
 
 // Include standard libraries //
+#include <algorithm>
 #include <iostream>
 
 namespace Menu
@@ -22,6 +23,7 @@ namespace Menu
         std::cout << "1. View whole collection." << std::endl;
         std::cout << "2. Add a game to the collection." << std::endl;
         std::cout << "3. Remove a game from the collection." << std::endl;
+        std::cout << "4. Edit a game from the collection." << std::endl;
         std::cout << "0. Exit." << std::endl;
 
         int selection;
@@ -54,9 +56,8 @@ namespace Menu
 
                 std::cout << "Name: ";
                 std::cin.ignore(10000, '\n');
-                getline(std::cin, game.description);
+                getline(std::cin, game.name);
                 std::cout << "Description: ";
-                std::cin.ignore(10000, '\n');
                 getline(std::cin, game.description);
 
                 gameCollection.push_back(game);
@@ -80,26 +81,19 @@ namespace Menu
                 std::cin >> selection;
 
                 bool found = false;
-                for (const structs::Game& Game : gameCollection)
-                {
-                    if (Game.id == selection)
-                    {
-                        gameCollection.erase(gameCollection.begin() + selection - 1);
-                        found = true;
-                        break;
-                    }
-                }
+                auto isSelected = [selection](const structs::Game& Game) {return Game.id == selection; };
+                auto it = std::find_if(gameCollection.begin(), gameCollection.end(), isSelected);
 
-                if (!found)
+                if (it == gameCollection.end())
                 {
-                    std::cout << "\nInvalid game id." << std::endl;
+                    std::cout << "\nInvalid Game ID." << std::endl;
                     break;
                 }
 
+                gameCollection.erase(it);
                 Database::save(gameCollection);
 
                 std::cout << "The game has been deleted from your collection." << std::endl;
-
                 break;
             }
         case 0:
