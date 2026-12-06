@@ -24,6 +24,7 @@ namespace Menu
         std::cout << "2. Add a game to the collection." << std::endl;
         std::cout << "3. Remove a game from the collection." << std::endl;
         std::cout << "4. Edit a game from the collection." << std::endl;
+        std::cout << "5. Search for a game in the collection." << std::endl;
         std::cout << "0. Exit." << std::endl;
 
         int selection;
@@ -149,6 +150,57 @@ namespace Menu
 
                 Database::save(gameCollection);
                 std::cout << "The game has been updated." << std::endl;
+                break;
+            }
+        case 5:
+            {
+                std::cout << "1. Name"<< std::endl;
+                std::cout << "2. Description" << std::endl;
+
+                selection = -1;
+                std::cout << "\nPlease enter the ID element to search: ";
+                std::cin >> selection;
+
+                if (selection < 1 || selection > 2)
+                {
+                    std::cout << "Invalid selection." << std::endl;
+                    break;
+                }
+
+                std::string search;
+                std::cout << "Please enter what you would like to search by: ";
+                std::cin.ignore(10000, '\n');
+                getline(std::cin, search);
+
+                for ( char& c : search) { c = std::tolower(c); }
+
+                bool found = false;
+                for (const structs::Game& Game : gameCollection)
+                {
+                    std::string element;
+                    switch (selection)
+                    {
+                        case 1: {element = Game.name; break;}
+                        case 2: {element = Game.description; break;}
+                    }
+
+                    for ( char& c : element) { c = std::tolower(c); }
+
+                    if (element.find(search) != std::string::npos)
+                    {
+                        std::cout << Game.id << ". ";
+                        std::cout << Game.name << " | ";
+                        std::cout << Game.description << std::endl;
+                        found = true;
+                    }
+                }
+
+                if (!found)
+                {
+                    std::cout << "\nInvalid selection." << std::endl;
+                    break;
+                }
+
                 break;
             }
         case 0:
