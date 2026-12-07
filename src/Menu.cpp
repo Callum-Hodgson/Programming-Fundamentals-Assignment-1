@@ -53,7 +53,8 @@ namespace Menu
                 std::cout << "\nPlease input the following data about the game: " << std::endl;
 
                 structs::Game game;
-                game.id = gameCollection.back().id + 1;
+                if (gameCollection.empty()) { game.id = 1; }
+                else { game.id = gameCollection.back().id + 1; }
 
                 std::cout << "Name: ";
                 std::cin.ignore(10000, '\n');
