@@ -9,7 +9,7 @@
 namespace Menu
 {
     void welcomeMenu();
-    void mainMenu(std::vector<structs::Game>& gameCollection);
+    void mainMenu(std::vector<structs::Game>& gameCollection, int& selection);
 }
 
 #endif //GAMECOLLECTIONTRACKER_MENU_H
